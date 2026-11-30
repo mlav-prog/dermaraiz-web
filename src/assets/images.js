@@ -5,8 +5,8 @@ import productAntiCaida from "./products/shampoo-anticaida-dermaraiz.webp";
 import productAntiCaspa from "./products/shampoo-anticaspa-dermaraiz.webp";
 import productNeutro from "./products/shampoo-neutro-dermaraiz.webp";
 
-import teamMain from "./team/equipo-dermaraiz-2026.webp";
-import teamHernan from "./team/dr-hernan-lopez-dermaraiz.webp";
+import teamMain from "./team/equipo-dermaraiz-noviembre.webp";
+import teamHernan from "./team/dr-hernan-lopez-retrato-noviembre.webp";
 import teamLarisa from "./team/dra-larisa-espindola-dermaraiz.webp";
 
 import resultImplantBefore from "./results/implante-capilar-before-02.webp";

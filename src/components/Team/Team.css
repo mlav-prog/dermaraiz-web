@@ -18,11 +18,12 @@
 }
 
 .professionals-image img {
-    width: 100%;
-    min-height: 620px;
+    width: min(100%, 480px);
+    margin-inline: auto;
+    height: auto;
     border-radius: 8px;
-    object-fit: cover;
-    object-position: 50% 28%;
+    object-fit: contain;
+    object-position: center;
     display: block;
     box-shadow: var(--shadow);
 }
@@ -123,9 +124,9 @@
 
     .professionals-image img {
         min-height: 0;
-        max-height: 720px;
-        aspect-ratio: 4 / 3;
-        object-position: 50% 27%;
+        max-height: 500px;
+        aspect-ratio: auto;
+        object-position: center;
     }
 }
 
