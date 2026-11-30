@@ -1,6 +1,13 @@
 import { resultImages, treatmentImages } from "../assets/images";
-import implantMarkingAndPost from "../assets/registros-noviembre/implante-marcacion-y-post.jpeg";
-import scalpFollowUp from "../assets/registros-noviembre/registro-cuero-cabelludo.jpeg";
+import implantMarkingSeparate from "../assets/registros-noviembre/implante-marcacion-separada.webp";
+import implantPostSeparate from "../assets/registros-noviembre/implante-post-separado.webp";
+import followUpBeforeSeparate from "../assets/registros-noviembre/seguimiento-antes-separado.webp";
+import followUpAfterSeparate from "../assets/registros-noviembre/seguimiento-despues-separado.webp";
+import treatmentBefore from "../assets/registros-noviembre/tratamiento-antes-original.webp";
+import treatmentFiveMonths from "../assets/registros-noviembre/tratamiento-5-meses-original.webp";
+import implantBeforeNovember from "../assets/registros-noviembre/implante-antes-original.webp";
+import implantImmediateNovember from "../assets/registros-noviembre/implante-post-original.webp";
+import implantFourMonths from "../assets/registros-noviembre/implante-4-meses-original.webp";
 
 export const comparisonCases = [
     {
@@ -88,28 +95,49 @@ export const comparisonCases = [
         category: "Implante capilar",
         title: "Marcación previa y post inmediato",
         treatmentKey: "implante",
-        description: "Arriba, la marcación antes del implante. Abajo, el aspecto al finalizar el procedimiento. Este registro no muestra la evolución del crecimiento.",
-        isComposite: true,
-        beforeImage: implantMarkingAndPost,
-        beforeAlt: "Marcación previa arriba y aspecto inmediato después del implante abajo",
-        beforeLabel: "Marcación previa y post inmediato",
+        description: "Marcación antes del implante y aspecto al finalizar el procedimiento. Este registro no muestra la evolución del crecimiento.",
+        beforeImage: implantMarkingSeparate,
+        beforeAlt: "Marcación previa del área a implantar",
+        beforeLabel: "Marcación previa",
+        beforeFocus: "novemberFull",
+        afterImage: implantPostSeparate,
+        afterAlt: "Aspecto inmediato al finalizar el implante",
+        afterLabel: "Post inmediato",
+        afterFocus: "novemberFull",
     },
     {
         category: "Tratamiento capilar",
         title: "Seguimiento capilar",
         treatmentKey: "diagnostico",
         description: "Registro comparativo del cuero cabelludo en dos momentos del seguimiento.",
-        isComposite: true,
-        beforeImage: scalpFollowUp,
-        beforeAlt: "Dos fotografías del cuero cabelludo tomadas desde arriba durante el seguimiento capilar",
-        beforeLabel: "Registro comparativo",
+        beforeImage: followUpBeforeSeparate,
+        beforeAlt: "Registro inicial del cuero cabelludo visto desde arriba",
+        beforeLabel: "Antes",
+        beforeFocus: "novemberFull",
+        afterImage: followUpAfterSeparate,
+        afterAlt: "Registro posterior del cuero cabelludo durante el tratamiento",
+        afterLabel: "Después",
+        afterFocus: "novemberFull",
+    },
+    {
+        category: "Implante capilar",
+        title: "Evolución del implante a 4 meses",
+        layout: "timeline",
+        treatmentKey: "implante",
+        description: "Antes del implante, post inmediato y seguimiento a cuatro meses. La última foto muestra una etapa de evolución, no el resultado final.",
+        images: [
+            { image: implantBeforeNovember, alt: "Coronilla antes del implante capilar", label: "Antes", focus: "novemberImplantBefore" },
+            { image: implantImmediateNovember, alt: "Zona implantada al finalizar el procedimiento", label: "Post inmediato", focus: "novemberImplantPost" },
+            { image: implantFourMonths, alt: "Seguimiento de coronilla a cuatro meses del implante", label: "4 meses", focus: "novemberImplantFourMonths" },
+        ],
     },
     {
         category: "Seguimiento capilar",
-        title: "Evolución capilar desde distintos ángulos",
+        title: "Tratamiento capilar: seguimiento a 5 meses",
+        layout: "pairs",
         treatmentKey: "diagnostico",
         description:
-            "Registro del mismo paciente desde vistas cenital y frontal para mostrar con mayor claridad el cambio de cobertura.",
+            "Registro del mismo caso desde distintos ángulos, con nuevas fotografías del seguimiento a cinco meses.",
         images: [
             {
                 image: resultImages.septemberBefore,
@@ -134,6 +162,18 @@ export const comparisonCases = [
                 alt: "Vista frontal después del seguimiento capilar masculino en Dermaraíz Buenos Aires",
                 label: "Después · vista frontal",
                 focus: "septemberAfterFront",
+            },
+            {
+                image: treatmentBefore,
+                alt: "Vista superior previa del caso de tratamiento capilar",
+                label: "Antes · registro adicional",
+                focus: "novemberFull",
+            },
+            {
+                image: treatmentFiveMonths,
+                alt: "Vista superior del seguimiento a cinco meses de tratamiento capilar",
+                label: "5 meses · vista superior",
+                focus: "novemberFull",
             },
         ],
     },

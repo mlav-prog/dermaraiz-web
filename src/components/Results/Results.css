@@ -729,3 +729,129 @@
         min-height: 0;
     }
 }
+.results-comparison img.results-comparison-image--novemberFull {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.results-comparison.has-gallery.is-timeline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 960px;
+}
+
+@media (min-width: 901px) {
+  .results-before-after.has-gallery.is-timeline {
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2fr);
+    gap: 24px;
+  }
+
+  .results-before-after.is-timeline .results-before-after-content {
+    min-width: 0;
+  }
+
+  .results-before-after.is-timeline .results-before-after-content h3 {
+    font-size: 1.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .results-before-after.is-timeline .results-before-after-content p {
+    line-height: 1.6;
+  }
+}
+
+.results-comparison.has-gallery.is-timeline img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.results-comparison.has-gallery.is-timeline .results-comparison-image--novemberImplantBefore {
+  object-position: 50% 50%;
+}
+
+.results-comparison.has-gallery.is-timeline .results-comparison-image--novemberImplantPost {
+  object-position: 50% 50%;
+}
+
+.results-comparison.has-gallery.is-timeline .results-comparison-image--novemberImplantFourMonths {
+  object-position: 50% 50%;
+}
+
+@media (max-width: 640px) {
+  .results-comparison.has-gallery.is-timeline {
+    grid-template-columns: repeat(3, minmax(13rem, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+  }
+
+  .results-comparison.has-gallery.is-timeline figure {
+    scroll-snap-align: start;
+  }
+}
+
+.results-comparison.has-gallery.is-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  width: 100%;
+}
+
+.results-pair-stage {
+  display: grid;
+  grid-column: 1 / -1;
+}
+
+.results-pair-layer {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms ease-in-out;
+}
+
+.results-pair-layer.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-pair-layer {
+    transition: none;
+  }
+}
+
+.results-pair-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.results-pair-controls .results-pair-name {
+  order: initial;
+  padding: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+.results-pair-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+@media (min-width: 901px) {
+  .results-before-after.has-gallery.has-pairs {
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.5fr);
+  }
+}
+

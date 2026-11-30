@@ -27,12 +27,26 @@ const getCaseImageSources = (caseItem) => (
 
 function Results() {
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
+  const [selectedPair, setSelectedPair] = useState({ caseIndex: -1, index: 0 });
+  const [pairPaused, setPairPaused] = useState(false);
   const [recordSlideIndex, setRecordSlideIndex] = useState(orderedResultRecords.length);
   const [recordSlideStep, setRecordSlideStep] = useState(0);
   const [recordsTransitioning, setRecordsTransitioning] = useState(true);
   const [recordsPaused, setRecordsPaused] = useState(false);
   const recordsTrackRef = useRef(null);
   const activeCase = comparisonCases[activeCaseIndex];
+  const pairIndex = selectedPair.caseIndex === activeCaseIndex ? selectedPair.index : 0;
+  const pairNames = ["Vista superior", "Vista frontal", "Seguimiento a 5 meses"];
+  const selectPair = (index) => setSelectedPair({ caseIndex: activeCaseIndex, index });
+
+  useEffect(() => {
+    if (activeCase.layout !== "pairs" || pairPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      setSelectedPair({ caseIndex: activeCaseIndex, index: (pairIndex + 1) % 3 });
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [activeCase.layout, activeCaseIndex, pairIndex, pairPaused]);
   const loopedResultRecords = useMemo(
     () => [...orderedResultRecords, ...orderedResultRecords, ...orderedResultRecords],
     [],
@@ -170,7 +184,7 @@ function Results() {
         </div>
 
         <article
-          className={`results-before-after${activeCase.images ? " has-gallery" : ""}`}
+          className={`results-before-after${activeCase.images ? " has-gallery" : ""}${activeCase.layout === "timeline" ? " is-timeline" : ""}${activeCase.layout === "pairs" ? " has-pairs" : ""}`}
           key={activeCase.title}
         >
           <div className="results-before-after-content">
@@ -182,8 +196,36 @@ function Results() {
             </a>
           </div>
 
-          <div className={`results-comparison${activeCase.isComposite ? " is-composite" : ""}${activeCase.images ? " has-gallery" : ""}`}>
-            {activeCase.images ? (
+          <div
+            className={`results-comparison${activeCase.isComposite ? " is-composite" : ""}${activeCase.images ? " has-gallery" : ""}${activeCase.layout === "timeline" ? " is-timeline" : ""}${activeCase.layout === "pairs" ? " is-pairs" : ""}`}
+            onMouseEnter={() => setPairPaused(true)}
+            onMouseLeave={() => setPairPaused(false)}
+            onFocus={() => setPairPaused(true)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setPairPaused(false);
+            }}
+          >
+            {activeCase.layout === "pairs" && (
+              <div className="results-pair-controls">
+                <button type="button" className="results-carousel-button" aria-label="Par anterior" onClick={() => selectPair((pairIndex + 2) % 3)}>‹</button>
+                <span className="results-pair-name" aria-live={pairPaused ? "polite" : "off"}>{pairNames[pairIndex]}</span>
+                <button type="button" className="results-carousel-button" aria-label="Par siguiente" onClick={() => selectPair((pairIndex + 1) % 3)}>›</button>
+              </div>
+            )}
+            {activeCase.layout === "pairs" ? (
+              <div className="results-pair-stage">
+                {pairNames.map((name, index) => (
+                  <div key={name} className={`results-pair-layer${pairIndex === index ? " is-active" : ""}`} aria-hidden={pairIndex !== index}>
+                    {activeCase.images.slice(index * 2, index * 2 + 2).map((item) => (
+                      <figure key={item.label}>
+                        <img src={item.image} alt={item.alt} loading="eager" className={getComparisonImageClassName(item.focus, item.orientation)} />
+                        <span>{item.label}</span>
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : activeCase.images ? (
               activeCase.images.map((item) => (
                 <figure key={item.label}>
                   <img
@@ -228,6 +270,13 @@ function Results() {
                   <span>{activeCase.afterLabel}</span>
                 </figure>
               </>
+            )}
+            {activeCase.layout === "pairs" && (
+              <div className="results-pair-dots" aria-label="Vistas del caso">
+                {pairNames.map((name, index) => (
+                  <button key={name} type="button" className={`results-carousel-dot${pairIndex === index ? " is-active" : ""}`} aria-label={name} aria-pressed={pairIndex === index} onClick={() => selectPair(index)} />
+                ))}
+              </div>
             )}
           </div>
         </article>
